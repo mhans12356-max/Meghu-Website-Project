@@ -4,202 +4,247 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HBSE | Board Result Portal</title>
+<title>HBSE | Royal Result Portal</title>
 
 <style>
-:root{
---pink:#ed75ad;
---purple:#78439a;
---dark:#422b55;
---light:#fff2f8;
---lavender:#f1e5ff;
-}
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-html{scroll-behavior:smooth}
-body{background:#fff9fc;color:var(--dark);overflow-x:hidden}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
 
-/* Animated background */
-body:before,body:after{
-content:"";position:fixed;width:230px;height:230px;border-radius:50%;
-filter:blur(75px);opacity:.23;z-index:-1;pointer-events:none;
-animation:float 9s ease-in-out infinite alternate
+:root{
+  --black:#10100f;
+  --dark:#191815;
+  --gold:#c9a96e;
+  --lightgold:#ead8ad;
+  --cream:#f7f3e9;
+  --white:#fff;
+  --muted:#aaa49a;
 }
-body:before{background:#ed75ad;top:15%;left:-100px}
-body:after{background:#a77be0;right:-100px;bottom:10%;animation-delay:2s}
-@keyframes float{from{transform:translateY(-25px)}to{transform:translateY(45px)}}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:#24221e;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
 
 header{
-background:linear-gradient(110deg,#673b85,#d56da7,#8a55aa);
-background-size:200% 200%;animation:gradientMove 8s ease infinite;
-color:white;padding:23px 7%;display:flex;
-justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px
+  background:var(--black);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:1px solid #383126;
 }
-@keyframes gradientMove{
-0%{background-position:0% 50%}
-50%{background-position:100% 50%}
-100%{background-position:0% 50%}
+.nav{
+  max-width:1200px;
+  margin:auto;
+  min-height:82px;
+  padding:15px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
 }
-.logo{font-size:25px;font-weight:900;letter-spacing:1px}
-.logo span{color:#ffd9eb}
-.header-note{font-size:13px}
-
-nav{
-background:#ffffffed;backdrop-filter:blur(12px);
-padding:17px 5%;display:flex;justify-content:center;
-gap:28px;flex-wrap:wrap;position:sticky;top:0;z-index:20;
-box-shadow:0 5px 20px #653b7912
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  color:var(--lightgold);
+  letter-spacing:1px;
 }
-nav a{
-text-decoration:none;color:#694276;font-size:13px;
-font-weight:bold;position:relative;transition:.3s
+.logo span{color:white}
+nav{display:flex;gap:27px;align-items:center}
+nav a{font-size:13px;color:#ddd;transition:.3s}
+nav a:hover{color:var(--gold)}
+.nav-btn,.gold-btn{
+  background:linear-gradient(120deg,#b9965b,#ead8ad);
+  color:#17140f;
+  padding:13px 21px;
+  border:0;
+  border-radius:3px;
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:.5px;
+  transition:.3s;
 }
-nav a:after{
-content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;
-background:#e66da7;transition:width .3s
-}
-nav a:hover{color:#e66da7}
-nav a:hover:after{width:100%}
+.nav-btn:hover,.gold-btn:hover{transform:translateY(-3px);box-shadow:0 8px 22px #b9965b55}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
 
 .hero{
-min-height:440px;display:flex;align-items:center;
-padding:65px 9%;position:relative;overflow:hidden;
-background:linear-gradient(120deg,#f9c8df,#e9d4ff,#fce4f0);
-background-size:200% 200%;animation:gradientMove 12s ease infinite
+  min-height:590px;
+  background:
+    linear-gradient(90deg,rgba(13,13,12,.96),rgba(13,13,12,.75)),
+    radial-gradient(circle at 80% 30%,#5a4527,#151411 55%);
+  color:white;
+  display:flex;
+  align-items:center;
+  padding:90px 25px;
 }
-.hero-content{max-width:620px;z-index:2;animation:slideIn 1s ease both}
-@keyframes slideIn{
-from{opacity:0;transform:translateX(-45px)}
-to{opacity:1;transform:translateX(0)}
+.hero-inner{max-width:1200px;width:100%;margin:auto}
+.eyebrow{
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
 }
-.eyebrow{color:#873f8d;font-weight:bold;letter-spacing:3px;font-size:12px}
-.hero h1{font-size:49px;color:#542d70;margin:18px 0;line-height:1.15}
-.hero p{font-size:17px;color:#593c66;line-height:1.8}
-.hero-circle{
-position:absolute;right:10%;top:65px;width:280px;height:280px;
-border-radius:50%;background:linear-gradient(140deg,#fff,#edb5d8);
-display:flex;align-items:center;justify-content:center;font-size:110px;
-box-shadow:0 20px 55px #773c7b30;
-animation:bob 4s ease-in-out infinite
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,6vw,76px);
+  line-height:1.12;
+  max-width:780px;
+  margin:23px 0;
 }
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.hero h1 span{color:var(--lightgold)}
+.hero p{color:#c7c1b6;max-width:570px;line-height:1.9;font-size:15px}
+.hero-actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:32px}
+.outline-btn{
+  border:1px solid #8d7955;
+  color:var(--lightgold);
+  background:transparent;
+  padding:13px 22px;
+  border-radius:3px;
+  font-weight:600;
+}
+.hero-note{margin-top:45px;color:#8e887e;font-size:12px;letter-spacing:1px}
 
-.btn{
-border:0;border-radius:30px;padding:14px 25px;
-background:linear-gradient(110deg,#914ba0,#e66da7);
-color:white;font-weight:bold;cursor:pointer;
-box-shadow:0 7px 18px #a74c9130;
-transition:transform .3s,box-shadow .3s,filter .3s
+.section{padding:85px 25px}
+.container{max-width:1150px;margin:auto}
+.section-head{text-align:center;margin-bottom:45px}
+.section-head .eyebrow{color:#a08048}
+.section-head h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,4vw,43px);
+  margin:12px 0;
 }
-.btn:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 12px 25px #a74c9145;filter:brightness(1.08)}
-.btn:active{transform:scale(.96)}
-.hero button{margin-top:25px}
+.section-head p{color:#777;line-height:1.8;font-size:14px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feature{
+  background:white;
+  border:1px solid #e9e1d1;
+  padding:32px 28px;
+  transition:.3s;
+}
+.feature:hover{transform:translateY(-6px);box-shadow:0 15px 35px #32230d12}
+.feature-number{font-family:'Playfair Display',serif;color:#b18d51;font-size:27px}
+.feature h3{font-family:'Playfair Display',serif;margin:16px 0 10px;font-size:21px}
+.feature p{font-size:13px;color:#777;line-height:1.8}
 
-.section{max-width:1120px;margin:75px auto;padding:0 22px}
-.section-tag{color:#df65a0;font-size:12px;font-weight:bold;letter-spacing:3px}
-.section-title{font-size:32px;color:#613d79;margin:12px 0 28px}
-
-/* Scroll reveal */
-.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s ease}
-.reveal.show{opacity:1;transform:translateY(0)}
-
-.about-layout{display:grid;grid-template-columns:.8fr 1.4fr;gap:30px}
-.about-art{
-background:linear-gradient(145deg,#f5c5df,#d9baf2);
-border-radius:25px;min-height:300px;display:flex;
-align-items:center;justify-content:center;font-size:105px;
-transition:transform .4s,box-shadow .4s
+.result-section{background:#eee8da}
+.result-layout{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}
+.panel{
+  background:white;
+  padding:35px;
+  border:1px solid #e3d8c4;
+  box-shadow:0 12px 35px #241a0b0b;
 }
-.about-art:hover{transform:scale(1.03) rotate(-2deg);box-shadow:0 15px 30px #9b579b30}
-.about-text{
-background:white;border:1px solid #f1d8e9;border-radius:22px;
-padding:35px;box-shadow:0 10px 35px #713c8310;line-height:1.9;
-transition:transform .3s,box-shadow .3s
+.panel h3{font-family:'Playfair Display',serif;font-size:25px;margin-bottom:9px}
+.panel .sub{font-size:13px;color:#777;line-height:1.7;margin-bottom:25px}
+label{display:block;font-size:12px;font-weight:700;margin:15px 0 8px}
+input,select{
+  width:100%;
+  padding:14px;
+  border:1px solid #ddd4c4;
+  background:#fcfbf8;
+  font:14px 'DM Sans',sans-serif;
+  outline:none;
+  border-radius:2px;
 }
-.about-text:hover{transform:translateY(-5px);box-shadow:0 15px 35px #713c8320}
-.about-text p{margin-bottom:13px;color:#695c70}
-.signature{color:#a14b91;font-weight:bold;margin-top:20px}
-
-.result-area{
-background:linear-gradient(135deg,#f5e6ff,#ffe8f2);
-padding:55px 25px;border-radius:30px
-}
-.result-card{
-max-width:620px;margin:auto;background:white;padding:35px;
-border-radius:22px;box-shadow:0 15px 40px #78408318;
-transition:transform .4s
-}
-.result-card:hover{transform:translateY(-5px)}
-.result-card h2{text-align:center;color:#663b83;margin-bottom:10px}
-.sub{text-align:center;color:#927b98;margin-bottom:25px}
-label{display:block;font-size:13px;font-weight:bold;color:#694276;margin-top:14px}
-input,select,textarea{
-width:100%;padding:14px;margin-top:8px;
-border:1px solid #e7d4ec;border-radius:10px;
-background:#fffaff;font-size:15px;outline:none;
-transition:border .3s,box-shadow .3s
-}
-input:focus,select:focus,textarea:focus{
-border-color:#d16ba9;box-shadow:0 0 0 4px #ed75ad20
-}
+input:focus,select:focus{border-color:#b18d51;box-shadow:0 0 0 3px #b18d511a}
 .full{width:100%;margin-top:20px}
-.result-box{
-display:none;margin-top:25px;padding:20px;
-border:1px solid #e5c9e9;border-radius:14px;background:#fffaff;
-animation:appear .5s ease
+.message{font-size:13px;margin-top:15px;line-height:1.7}
+.demo-box{background:#f7f3e9;padding:20px;margin-top:25px}
+.demo-box h4{font-family:'Playfair Display',serif;margin-bottom:12px}
+.demo-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.demo-list button{
+  border:1px solid #e2d6bf;
+  background:white;
+  padding:10px;
+  text-align:left;
+  font-size:12px;
+  color:#5b4a2c;
 }
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-table{width:100%;border-collapse:collapse;margin:15px 0}
-th,td{padding:11px;border:1px solid #eaddeb;text-align:left}
-th{background:#f4e4fa;color:#663b83}
-.demo-list{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
-.demo-chip{background:white;border:1px solid #e5c9e9;padding:10px 15px;border-radius:30px;color:#70477e;font-size:13px}
+.demo-list button:hover{border-color:#b18d51;background:#fffaf0}
+.result-card{
+  display:none;
+  background:white;
+  border:1px solid #d9c9a8;
+  padding:28px;
+  margin-top:25px;
+}
+.result-top{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid #eee;padding-bottom:18px}
+.result-top h3{font-family:'Playfair Display',serif}
+.result-top small{color:#8a754c}
+.student-info{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.info-item{font-size:12px;color:#777}
+.info-item strong{display:block;color:#222;font-size:14px;margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:15px}
+th{background:#191815;color:#ead8ad;text-align:left;padding:12px 9px}
+td{padding:12px 9px;border-bottom:1px solid #eee}
+.total-row{font-weight:700;background:#f7f3e9}
+.status{display:inline-block;padding:7px 12px;background:#e5f3e7;color:#247239;font-size:11px;font-weight:700}
+.status.fail{background:#fae4e1;color:#a12c21}
+.result-summary{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
+.result-summary div{background:#f7f3e9;padding:13px;flex:1;min-width:100px}
+.result-summary small{display:block;color:#777;font-size:11px}
+.result-summary strong{display:block;margin-top:5px;font-size:18px}
+.print-btn{margin-top:18px;width:100%}
 
-.admin-section{
-background:white;border:1px solid #f0d6e9;border-radius:25px;
-padding:35px;max-width:600px;margin:auto;
-box-shadow:0 10px 35px #713c8310;text-align:center
+.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-box{
+  background:var(--black);
+  color:white;
+  padding:48px;
+  min-height:300px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  border:1px solid #b18d51;
 }
-.panda{font-size:85px;margin:15px auto;animation:bob 3s ease-in-out infinite}
-#adminPanel{display:none;text-align:left}
-.admin-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.contact-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:25px}
-.contact-info{
-background:linear-gradient(145deg,#743d88,#d56da7);
-color:white;border-radius:23px;padding:35px;line-height:2;
-transition:transform .3s
-}
-.contact-info:hover{transform:translateY(-5px)}
-.contact-form{background:white;padding:30px;border-radius:23px;box-shadow:0 10px 30px #713c8310}
-.status{margin-top:12px;font-size:14px}
-footer{background:#3e294d;color:white;text-align:center;padding:30px;line-height:2}
-footer h3{color:white}
-.loader{
-width:24px;height:24px;border:3px solid #ead8ef;
-border-top:3px solid #d56da7;border-radius:50%;
-display:inline-block;vertical-align:middle;
-animation:spin .7s linear infinite
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.notice{font-size:12px;color:#8c7891;text-align:center;margin-top:16px}
+.about-box .big{font-family:'Playfair Display',serif;font-size:38px;color:var(--lightgold)}
+.about-box p{color:#c6c0b5;font-size:13px;line-height:1.9;margin-top:15px}
+.about-text h2{font-family:'Playfair Display',serif;font-size:38px;margin:14px 0}
+.about-text p{color:#777;line-height:1.9;font-size:14px;margin-bottom:14px}
 
-@media(max-width:750px){
-.hero{min-height:400px;padding:55px 7%}
-.hero h1{font-size:35px}
-.hero-circle{opacity:.2;right:-70px}
-.about-layout,.contact-layout{grid-template-columns:1fr}
-.about-art{min-height:180px}
-.admin-grid{grid-template-columns:1fr}
-.section{margin:50px auto}
+.admin-section{background:#eee8da}
+.admin-panel{max-width:650px;margin:auto}
+.admin-panel form{display:none;margin-top:25px}
+.admin-panel .gold-btn{width:100%}
+.admin-message{font-size:13px;margin-top:15px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.developer{
+  background:var(--black);
+  color:white;
+  text-align:center;
+  padding:75px 25px;
 }
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.developer h2{font-family:'Playfair Display',serif;font-size:38px;color:var(--lightgold);margin:14px 0}
+.developer p{color:#c5beb2;line-height:1.9;font-size:14px}
+.dev-line{width:65px;height:2px;background:var(--gold);margin:22px auto}
+footer{background:#090908;color:#aaa;padding:25px;text-align:center;font-size:12px;line-height:2}
+footer strong{color:var(--lightgold)}
+
+@media(max-width:800px){
+  nav{display:none;position:absolute;top:80px;left:0;right:0;background:#10100f;padding:22px;flex-direction:column;align-items:flex-start}
+  nav.show{display:flex}
+  .menu{display:block}
+  .nav-btn{display:none}
+  .features{grid-template-columns:1fr}
+  .result-layout,.about{grid-template-columns:1fr}
+  .hero{min-height:520px}
+  .panel{padding:24px}
+}
+@media(max-width:480px){
+  .admin-grid{grid-template-columns:1fr}
+  .demo-list{grid-template-columns:1fr}
+  .student-info{grid-template-columns:1fr 1fr}
 }
 @media print{
-header,nav,.hero,footer,.section:not(#resultSection),.demo-list,.btn{display:none!important}
-body{background:white}
-#resultSection{display:block!important;margin:0}
-.result-box{display:block!important}
+  body *{visibility:hidden}
+  #resultCard,#resultCard *{visibility:visible}
+  #resultCard{display:block!important;position:absolute;left:0;top:0;width:100%;border:0}
+  .print-btn{display:none}
 }
 </style>
 </head>
@@ -207,307 +252,368 @@ body{background:white}
 <body>
 
 <header>
-<div class="logo">HBSE <span>RESULT PORTAL</span></div>
-<div class="header-note">Haryana Board of School Education</div>
+  <div class="nav">
+    <a class="logo" href="#home">HBSE <span>ROYAL.</span></a>
+    <nav id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#result">Check Result</a>
+      <a href="#about">About</a>
+      <a href="#developer">Developer</a>
+      <a href="#admin">Admin</a>
+    </nav>
+    <a class="nav-btn" href="#result">CHECK RESULT ↗</a>
+    <button class="menu" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+  </div>
 </header>
 
-<nav>
-<a href="#home">HOME</a>
-<a href="#about">ABOUT ME</a>
-<a href="#resultSection">RESULT</a>
-<a href="#adminLogin">ADMIN</a>
-<a href="#contact">CONTACT</a>
-</nav>
-
+<main>
 <section class="hero" id="home">
-<div class="hero-content">
-<div class="eyebrow">WELCOME TO OUR PORTAL</div>
-<h1>Your Results.<br>Your Achievement.</h1>
-<p>A simple and elegant demonstration portal for checking board examination results.</p>
-<button class="btn" onclick="document.getElementById('resultSection').scrollIntoView()">Explore Result</button>
-</div>
-<div class="hero-circle">🎓</div>
+  <div class="hero-inner">
+    <div class="eyebrow">Haryana Board • Examination Portal</div>
+    <h1>Your Results.<br><span>Your Achievement.</span></h1>
+    <p>A clean and modern sample examination result portal designed to make student result checking simple, clear and convenient.</p>
+    <div class="hero-actions">
+      <a href="#result" class="gold-btn">CHECK YOUR RESULT ↗</a>
+      <a href="#about" class="outline-btn">EXPLORE PORTAL</a>
+    </div>
+    <div class="hero-note">ACADEMIC EXCELLENCE • STUDENT SUCCESS • DIGITAL ACCESS</div>
+  </div>
 </section>
 
-<section class="section reveal" id="about">
-<div class="section-tag">THE CREATOR</div>
-<h2 class="section-title">A Little About Me</h2>
-<div class="about-layout">
-<div class="about-art">👩🏻‍💻</div>
-<div class="about-text">
-<h2 style="color:#773f89;margin-bottom:15px">Hello, I'm Megha Hans!</h2>
-<p>I am a student of HDCA at HIIT Skill Centre, Ambala City.</p>
-<p>I am learning HTML, CSS and JavaScript, and I enjoy exploring new things in the world of technology.</p>
-<p>My learning journey has become more meaningful with the guidance and support of my respected IT Faculty, Poonam Ma'am.</p>
-<p>I am truly thankful to Poonam Ma'am for her teaching, encouragement and patience. Her guidance inspires me to learn new skills, improve myself and turn my ideas into reality.</p>
-<p>This project is a small reflection of my learning, creativity and hard work.</p>
-<div class="signature">With Respect & Gratitude,<br>Megha Hans</div>
-</div>
-</div>
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">WHAT WE OFFER</div>
+      <h2>Portal Highlights</h2>
+      <p>Everything you need for a simple sample result-checking experience.</p>
+    </div>
+    <div class="features">
+      <article class="feature">
+        <div class="feature-number">01</div>
+        <h3>Quick Result Search</h3>
+        <p>Find a sample student result using a roll number and class selection.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-number">02</div>
+        <h3>Clear Marksheet</h3>
+        <p>View subject-wise marks, total marks, percentage and result status.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-number">03</div>
+        <h3>Easy to Use</h3>
+        <p>A responsive design with a simple layout for desktop and mobile users.</p>
+      </article>
+    </div>
+  </div>
 </section>
 
-<section class="section reveal" id="resultSection">
-<div class="result-area">
-<div class="section-tag" style="text-align:center">STUDENT CORNER</div>
-<h2 class="section-title" style="text-align:center">Find Your Result</h2>
-<div class="result-card">
-<h2>Examination Result</h2>
-<p class="sub">Enter your details to view your result</p>
-<label>SELECT YOUR CLASS</label>
-<select id="resultClass">
-<option value="10">Class 10th</option>
-<option value="12">Class 12th</option>
-</select>
-<label>ROLL NUMBER</label>
-<input id="rollNumber" placeholder="Enter your roll number">
-<button class="btn full" id="searchButton" onclick="checkResult()">SEARCH RESULT</button>
-<div id="resultOutput" class="result-box"></div>
-</div>
-<div class="demo-list">
-<span class="demo-chip">Demo Class 10: 1001, 1002</span>
-<span class="demo-chip">Demo Class 12: 1201, 1202</span>
-</div>
-</div>
+<section class="section result-section" id="result">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">STUDENT SERVICES</div>
+      <h2>Check Your Result</h2>
+      <p>Enter your roll number and choose your class to view a sample result.</p>
+    </div>
+
+    <div class="result-layout">
+      <div class="panel">
+        <h3>Result Search</h3>
+        <p class="sub">Please enter the correct details below.</p>
+        <form id="searchForm">
+          <label for="rollInput">ROLL NUMBER</label>
+          <input id="rollInput" type="text" placeholder="Example: 1001" required>
+          <label for="classInput">SELECT CLASS</label>
+          <select id="classInput" required>
+            <option value="">Choose Class</option>
+            <option value="10">Class 10th</option>
+            <option value="12">Class 12th</option>
+          </select>
+          <button class="gold-btn full" type="submit">SEARCH RESULT →</button>
+        </form>
+        <div id="searchMessage" class="message" aria-live="polite"></div>
+
+        <div class="demo-box">
+          <h4>Try Demo Roll Numbers</h4>
+          <div class="demo-list">
+            <button type="button" onclick="useDemo('1001','10')">1001 • Class 10</button>
+            <button type="button" onclick="useDemo('1002','10')">1002 • Class 10</button>
+            <button type="button" onclick="useDemo('1003','10')">1003 • Class 10</button>
+            <button type="button" onclick="useDemo('1004','10')">1004 • Class 10</button>
+            <button type="button" onclick="useDemo('1201','12')">1201 • Class 12</button>
+            <button type="button" onclick="useDemo('1202','12')">1202 • Class 12</button>
+            <button type="button" onclick="useDemo('1203','12')">1203 • Class 12</button>
+            <button type="button" onclick="useDemo('1204','12')">1204 • Class 12</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h3>Important Information</h3>
+          <p class="sub">A simple guide to using this educational project.</p>
+          <p style="font-size:13px;line-height:2;color:#777">
+            01 &nbsp; Enter your sample roll number.<br>
+            02 &nbsp; Select Class 10th or 12th.<br>
+            03 &nbsp; Click the search result button.<br>
+            04 &nbsp; View or print the sample marksheet.
+          </p>
+          <div style="border-top:1px solid #eee;margin-top:22px;padding-top:18px">
+            <div class="eyebrow">PROJECT STATUS</div>
+            <h3 style="margin-top:10px">Educational Demo</h3>
+            <p class="sub" style="margin:8px 0 0">This website uses sample student data for learning and demonstration purposes only. It is not an official HBSE result website.</p>
+          </div>
+        </div>
+
+        <div class="result-card" id="resultCard">
+          <div class="result-top">
+            <div>
+              <h3>HBSE ROYAL.</h3>
+              <small>STUDENT MARKSHEET</small>
+            </div>
+            <span class="eyebrow">SAMPLE RESULT</span>
+          </div>
+          <div class="student-info" id="studentInfo"></div>
+          <table>
+            <thead><tr><th>Subject</th><th>Maximum</th><th>Obtained</th></tr></thead>
+            <tbody id="marksBody"></tbody>
+          </table>
+          <div class="result-summary" id="resultSummary"></div>
+          <button class="gold-btn print-btn" onclick="window.print()">PRINT MARKSHEET ↗</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="section reveal" id="adminLogin">
-<div class="section-tag" style="text-align:center">RESTRICTED AREA</div>
-<h2 class="section-title" style="text-align:center">Administrator Access</h2>
-<div class="admin-section">
-<div class="panda">🐼</div>
-<h2 style="color:#704080">Admin Login</h2>
-<p>Only authorized administrators can access the dashboard.</p>
-<label style="text-align:left">ADMIN PASSWORD</label>
-<input type="password" id="adminPassword" placeholder="Enter admin password">
-<button class="btn full" onclick="login()">LOGIN TO DASHBOARD</button>
-<p id="loginMessage" class="status"></p>
-</div>
+<section class="section" id="about">
+  <div class="container about">
+    <div class="about-box">
+      <div class="eyebrow">OUR PURPOSE</div>
+      <div class="big">Learning Through Technology.</div>
+      <p>A student project created to demonstrate the use of HTML, CSS and JavaScript in a practical website.</p>
+    </div>
+    <div class="about-text">
+      <div class="eyebrow">ABOUT THE PORTAL</div>
+      <h2>Simple. Elegant. Student Friendly.</h2>
+      <p>HBSE Royal is a sample board examination result portal. It demonstrates how a student can search for a result and view a marksheet through a clean digital interface.</p>
+      <p>The project includes a responsive layout, sample student records, result calculations and a demonstration admin panel.</p>
+      <a href="#result" class="gold-btn" style="display:inline-block;margin-top:10px">CHECK SAMPLE RESULT</a>
+    </div>
+  </div>
 </section>
 
-<section class="section" id="adminPanel">
-<div class="admin-section reveal show" style="max-width:850px">
-<div class="admin-heading">
-<h2>Admin Dashboard</h2>
-<button class="btn" onclick="logout()">LOGOUT</button>
-</div>
-<p>Manage demo student records below.</p>
-<hr style="margin:20px 0;border:0;border-top:1px solid #eee">
-<h3 style="color:#704080">Add New Student</h3>
-<div class="admin-grid">
-<div><label>ROLL NUMBER</label><input id="newRoll" placeholder="Enter roll number"></div>
-<div><label>CLASS</label>
-<select id="newClass"><option value="10">Class 10th</option><option value="12">Class 12th</option></select></div>
-<div><label>STUDENT NAME</label><input id="newName" placeholder="Student name"></div>
-<div><label>FATHER'S NAME</label><input id="newFather" placeholder="Father's name"></div>
-</div>
-<h3 style="color:#704080;margin-top:20px">Subject Marks</h3>
-<div class="admin-grid">
-<input id="m1" type="number" min="0" max="100" placeholder="English">
-<input id="m2" type="number" min="0" max="100" placeholder="Hindi">
-<input id="m3" type="number" min="0" max="100" placeholder="Mathematics">
-<input id="m4" type="number" min="0" max="100" placeholder="Science">
-<input id="m5" type="number" min="0" max="100" placeholder="Subject 5">
-</div>
-<button class="btn full" onclick="addStudent()">ADD STUDENT</button>
-<p id="addMessage" class="status"></p>
-</div>
+<section class="section admin-section" id="admin">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">MANAGEMENT</div>
+      <h2>Administrator Panel</h2>
+      <p>Demo login for adding sample student records to this browser.</p>
+    </div>
+    <div class="panel admin-panel">
+      <h3>Administrator Login</h3>
+      <p class="sub">Enter the demo password to open the sample student form.</p>
+      <label for="adminPassword">ADMIN PASSWORD</label>
+      <input type="password" id="adminPassword" placeholder="Enter demo password">
+      <button class="gold-btn full" onclick="adminLogin()">LOGIN TO ADMIN PANEL</button>
+      <div class="admin-message" id="adminMessage" aria-live="polite">Demo password: <strong>1234</strong></div>
+
+      <form id="addStudentForm">
+        <div class="admin-grid">
+          <div>
+            <label for="newName">STUDENT NAME</label>
+            <input id="newName" required placeholder="Student name">
+          </div>
+          <div>
+            <label for="newFather">FATHER NAME</label>
+            <input id="newFather" required placeholder="Father name">
+          </div>
+          <div>
+            <label for="newRoll">ROLL NUMBER</label>
+            <input id="newRoll" required placeholder="Unique roll number">
+          </div>
+          <div>
+            <label for="newClass">CLASS</label>
+            <select id="newClass" required>
+              <option value="10">Class 10th</option>
+              <option value="12">Class 12th</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-grid" id="marksInputs"></div>
+        <button type="submit" class="gold-btn full">ADD STUDENT RECORD</button>
+      </form>
+    </div>
+  </div>
 </section>
 
-<section class="section reveal" id="contact">
-<div class="section-tag">GET IN TOUCH</div>
-<h2 class="section-title">Contact & Message</h2>
-<div class="contact-layout">
-<div class="contact-info">
-<h2 style="color:white">Let's Connect!</h2>
-<p>Thank you for visiting my project.</p>
-<p>Project: HBSE Board Result Portal</p>
-<p>Created by: Megha Hans</p>
-<p>Course: HDCA</p>
-<p>Institute: HIIT Skill Centre</p>
-</div>
-<div class="contact-form">
-<h3 style="color:#704080">Send a Message</h3>
-<input id="contactName" placeholder="Your Name">
-<input id="contactEmail" type="email" placeholder="Your Email">
-<textarea id="contactMessage" rows="4" placeholder="Write your message"></textarea>
-<button class="btn full" onclick="sendMessage()">SUBMIT MESSAGE</button>
-<p id="contactStatus" class="status"></p>
-</div>
-</div>
+<section class="developer" id="developer">
+  <div class="eyebrow">THE CREATOR</div>
+  <h2>Megha Hans</h2>
+  <div class="dev-line"></div>
+  <p>HDCA Student | HIIT Ambala</p>
+  <p>Web Development Learner</p>
+  <p style="margin-top:20px">Designed with dedication as a first website project.</p>
 </section>
+</main>
 
 <footer>
-<h3>HBSE RESULT PORTAL</h3>
-<p>Designed & Developed by Megha Hans</p>
-<p>HDCA Project | 2026</p>
-<p>Learning Today, Creating Tomorrow.</p>
+  <strong>HBSE ROYAL.</strong><br>
+  Premium Sample Student Result Portal<br>
+  © 2026 Educational Demo Project<br>
+  Designed by Megha Hans | HDCA | HIIT Ambala
 </footer>
 
 <script>
-const ADMIN_PASSWORD="1234";
-
-let students=[
-{roll:"1001",cls:"10",name:"Riya Sharma",father:"Rajesh Sharma",marks:[85,78,90,82,88]},
-{roll:"1002",cls:"10",name:"Aman Kumar",father:"Suresh Kumar",marks:[75,80,72,86,79]},
-{roll:"1201",cls:"12",name:"Neha Verma",father:"Ramesh Verma",marks:[88,91,84,79,90]},
-{roll:"1202",cls:"12",name:"Rohit Singh",father:"Mahesh Singh",marks:[70,76,81,73,85]}
+const defaultStudents = [
+ {name:"Riya Sharma",father:"Rajesh Sharma",roll:"1001",class:"10",marks:[85,78,90,82,88]},
+ {name:"Aman Kumar",father:"Suresh Kumar",roll:"1002",class:"10",marks:[75,80,72,86,79]},
+ {name:"Priya Verma",father:"Sanjay Verma",roll:"1003",class:"10",marks:[92,88,84,91,89]},
+ {name:"Rahul Singh",father:"Mahesh Singh",roll:"1004",class:"10",marks:[65,72,68,75,70]},
+ {name:"Neha Verma",father:"Rakesh Verma",roll:"1201",class:"12",marks:[88,91,84,79,90]},
+ {name:"Rohit Singh",father:"Mahesh Singh",roll:"1202",marks:[70,76,81,73,85],class:"12"},
+ {name:"Simran Kaur",father:"Gurpreet Kaur",roll:"1203",class:"12",marks:[95,92,90,94,96]},
+ {name:"Arjun Sharma",father:"Vijay Sharma",roll:"1204",class:"12",marks:[55,62,58,67,60]}
 ];
 
-try{
-let saved=JSON.parse(localStorage.getItem("hbseStudents"));
-if(Array.isArray(saved))students=saved;
-}catch(e){}
+const subjects = ["English","Hindi","Mathematics","Science","Social Studies"];
+
+function loadStudents(){
+  try{
+    const saved = JSON.parse(localStorage.getItem("hbseRoyalStudents") || "[]");
+    const combined = [...defaultStudents];
+    if(Array.isArray(saved)){
+      saved.forEach(student=>{
+        const index = combined.findIndex(s=>String(s.roll)===String(student.roll));
+        if(index >= 0) combined[index] = student;
+        else combined.push(student);
+      });
+    }
+    return combined;
+  }catch(error){
+    return [...defaultStudents];
+  }
+}
+
+let students = loadStudents();
 
 function saveStudents(){
-localStorage.setItem("hbseStudents",JSON.stringify(students));
+  localStorage.setItem("hbseRoyalStudents",JSON.stringify(students));
 }
 
-/* Scroll reveal animation */
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add("show");
-observer.unobserve(entry.target);
+function safe(value){
+  return String(value).replace(/[&<>"']/g,character=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[character]));
 }
+
+function toggleMenu(){
+  document.getElementById("navLinks").classList.toggle("show");
+}
+
+document.querySelectorAll("#navLinks a").forEach(link=>{
+  link.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("show"));
 });
-},{threshold:.12});
 
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-
-/* Result search with loading effect */
-function checkResult(){
-let roll=document.getElementById("rollNumber").value.trim();
-let cls=document.getElementById("resultClass").value;
-let box=document.getElementById("resultOutput");
-let button=document.getElementById("searchButton");
-
-if(!roll){
-box.style.display="block";
-box.innerHTML="<h3>Please enter your roll number.</h3>";
-return;
+function useDemo(roll,cls){
+  document.getElementById("rollInput").value = roll;
+  document.getElementById("classInput").value = cls;
+  document.getElementById("searchForm").requestSubmit();
 }
 
-button.disabled=true;
-button.innerHTML='<span class="loader"></span> Searching...';
-box.style.display="none";
+document.getElementById("searchForm").addEventListener("submit",function(event){
+  event.preventDefault();
+  const roll = document.getElementById("rollInput").value.trim();
+  const cls = document.getElementById("classInput").value;
+  const message = document.getElementById("searchMessage");
+  const student = students.find(s=>String(s.roll)===roll && String(s.class)===cls);
 
-setTimeout(()=>{
-let s=students.find(x=>x.roll===roll&&x.cls===cls);
-button.disabled=false;
-button.innerText="SEARCH RESULT";
-box.style.display="block";
-
-if(!s){
-box.innerHTML="<h3>Result Not Found</h3><p>Please check your class and roll number.</p>";
-return;
-}
-
-let subjects=["English","Hindi","Mathematics","Science","Subject 5"];
-let total=s.marks.reduce((a,b)=>a+Number(b),0);
-let percentage=(total/500*100).toFixed(2);
-let status=s.marks.every(m=>Number(m)>=33)?"PASS":"FAIL";
-let rows=subjects.map((name,i)=>`<tr><td>${name}</td><td>${s.marks[i]}</td></tr>`).join("");
-
-box.innerHTML=`
-<h3>Student Result</h3>
-<p><b>Name:</b> ${s.name}</p>
-<p><b>Father's Name:</b> ${s.father}</p>
-<p><b>Roll Number:</b> ${s.roll}</p>
-<p><b>Class:</b> ${s.cls}</p>
-<table><tr><th>Subject</th><th>Marks</th></tr>${rows}</table>
-<p><b>Total:</b> ${total} / 500</p>
-<p><b>Percentage:</b> ${percentage}%</p>
-<h3 style="color:${status==="PASS"?"green":"red"}">${status}</h3>
-<button class="btn" onclick="window.print()">PRINT RESULT</button>
-`;
-},700);
-}
-
-/* Admin login */
-function login(){
-let pass=document.getElementById("adminPassword").value;
-let msg=document.getElementById("loginMessage");
-
-if(pass===ADMIN_PASSWORD){
-document.getElementById("adminPanel").style.display="block";
-document.getElementById("adminPassword").value="";
-msg.style.color="green";
-msg.innerText="Login successful!";
-document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});
-}else{
-msg.style.color="red";
-msg.innerText="Incorrect password. Please try again.";
-}
-}
-
-function logout(){
-document.getElementById("adminPanel").style.display="none";
-document.getElementById("loginMessage").innerText="You have logged out.";
-document.getElementById("adminLogin").scrollIntoView({behavior:"smooth"});
-}
-
-/* Add student */
-function addStudent(){
-let roll=document.getElementById("newRoll").value.trim();
-let cls=document.getElementById("newClass").value;
-let name=document.getElementById("newName").value.trim();
-let father=document.getElementById("newFather").value.trim();
-let ids=["m1","m2","m3","m4","m5"];
-let raw=ids.map(id=>document.getElementById(id).value);
-let msg=document.getElementById("addMessage");
-
-if(!roll||!name||!father||raw.some(x=>x==="")){
-msg.style.color="red";
-msg.innerText="Please fill all fields.";
-return;
-}
-
-let marks=raw.map(Number);
-
-if(marks.some(x=>!Number.isFinite(x)||x<0||x>100)){
-msg.style.color="red";
-msg.innerText="Marks must be between 0 and 100.";
-return;
-}
-
-if(students.some(x=>x.roll===roll&&x.cls===cls)){
-msg.style.color="red";
-msg.innerText="Roll number already exists.";
-return;
-}
-
-students.push({roll,cls,name,father,marks});
-saveStudents();
-
-msg.style.color="green";
-msg.innerText="Student added successfully!";
-
-["newRoll","newName","newFather",...ids].forEach(id=>{
-document.getElementById(id).value="";
+  if(!student){
+    message.style.color="#a12c21";
+    message.textContent="No sample record found. Please check the roll number and class.";
+    document.getElementById("resultCard").style.display="none";
+    return;
+  }
+  showResult(student);
+  message.textContent="";
 });
+
+function showResult(student){
+  const total = student.marks.reduce((sum,mark)=>sum+Number(mark),0);
+  const percentage = (total/500*100).toFixed(2);
+  const passed = student.marks.every(mark=>Number(mark)>=33);
+
+  document.getElementById("studentInfo").innerHTML=`
+    <div class="info-item">STUDENT NAME<strong>${safe(student.name)}</strong></div>
+    <div class="info-item">FATHER NAME<strong>${safe(student.father)}</strong></div>
+    <div class="info-item">ROLL NUMBER<strong>${safe(student.roll)}</strong></div>
+    <div class="info-item">CLASS<strong>${safe(student.class)}th</strong></div>
+  `;
+
+  document.getElementById("marksBody").innerHTML=subjects.map((subject,index)=>`
+    <tr><td>${subject}</td><td>100</td><td>${Number(student.marks[index])}</td></tr>
+  `).join("")+`
+    <tr class="total-row"><td>Total</td><td>500</td><td>${total}</td></tr>
+  `;
+
+  document.getElementById("resultSummary").innerHTML=`
+    <div><small>PERCENTAGE</small><strong>${percentage}%</strong></div>
+    <div><small>RESULT STATUS</small><strong><span class="status ${passed?"":"fail"}">${passed?"PASS":"FAIL"}</span></strong></div>
+  `;
+
+  document.getElementById("resultCard").style.display="block";
+  document.getElementById("resultCard").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
-/* Contact demo form */
-function sendMessage(){
-let name=document.getElementById("contactName").value.trim();
-let email=document.getElementById("contactEmail").value.trim();
-let message=document.getElementById("contactMessage").value.trim();
-let status=document.getElementById("contactStatus");
-
-if(!name||!email||!message){
-status.style.color="red";
-status.innerText="Please complete all fields.";
-return;
+function adminLogin(){
+  const password=document.getElementById("adminPassword").value;
+  const message=document.getElementById("adminMessage");
+  if(password==="1234"){
+    document.getElementById("addStudentForm").style.display="block";
+    message.style.color="#247239";
+    message.textContent="Login successful. You can add sample student records.";
+    createMarksInputs();
+  }else{
+    message.style.color="#a12c21";
+    message.textContent="Incorrect password. Please try again.";
+  }
 }
 
-status.style.color="green";
-status.innerText="Thank you! Your demo message has been submitted.";
-
-document.getElementById("contactName").value="";
-document.getElementById("contactEmail").value="";
-document.getElementById("contactMessage").value="";
+function createMarksInputs(){
+  document.getElementById("marksInputs").innerHTML=subjects.map((subject,index)=>`
+    <div>
+      <label for="mark${index}">${subject.toUpperCase()} MARKS</label>
+      <input id="mark${index}" type="number" min="0" max="100" required placeholder="0 to 100">
+    </div>
+  `).join("");
 }
+
+document.getElementById("addStudentForm").addEventListener("submit",function(event){
+  event.preventDefault();
+  const name=document.getElementById("newName").value.trim();
+  const father=document.getElementById("newFather").value.trim();
+  const roll=document.getElementById("newRoll").value.trim();
+  const cls=document.getElementById("newClass").value;
+  const marks=subjects.map((subject,index)=>Number(document.getElementById("mark"+index).value));
+
+  if(students.some(s=>String(s.roll)===roll)){
+    alert("This roll number already exists.");
+    return;
+  }
+  if(marks.some(mark=>!Number.isInteger(mark)||mark<0||mark>100)){
+    alert("Please enter marks between 0 and 100.");
+    return;
+  }
+
+  students.push({name,father,roll,class:cls,marks});
+  saveStudents();
+  alert("Sample student added successfully!");
+  this.reset();
+});
+
+createMarksInputs();
 </script>
 
 </body>
 </html>
+
